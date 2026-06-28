@@ -1,0 +1,58 @@
+using System;
+
+namespace NovaSA_ModuloClientes
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // 1. Variables locales del cliente
+            string nombreCliente = "Hiroshi Tanaka";
+            string dniCliente = "77777777";
+            string telefonoCliente = "999888777";
+            string direccionCliente = "Av. Otaku 123, Lima";
+
+            Console.WriteLine("--- CASO PRÁCTICO: REGISTRO DE CLIENTES (NOVA S.A.) ---\n");
+
+            // 2. Llamada a la función por VALOR para registrar al cliente
+            RegistrarCliente(nombreCliente, dniCliente, telefonoCliente, direccionCliente);
+
+            Console.WriteLine($"\n[INFO] Teléfono original antes de actualizar: {telefonoCliente}");
+
+            // 3. Llamada a la función por REFERENCIA (ref) para actualizar el teléfono
+            string nuevoTelefono = "911222333";
+            ActualizarTelefono(ref telefonoCliente, nuevoTelefono);
+
+            // Mostramos que la variable original 'telefonoCliente' sí cambió su valor
+            Console.WriteLine($"[INFO] Teléfono actual en la Base de Datos: {telefonoCliente}");
+
+            Console.ReadLine();
+        }
+
+        /// <summary>
+        /// Encabezado: Registra un nuevo cliente en el sistema Nova S.A.
+        /// Parámetros por VALOR: Se pasa una copia de los datos.
+        /// </summary>
+        static void RegistrarCliente(string nombre, string dni, string telefono, string direccion)
+        {
+            Console.WriteLine("======= NUEVO REGISTRO =======");
+            Console.WriteLine($"Cliente: {nombre}");
+            Console.WriteLine($"DNI: {dni}");
+            Console.WriteLine($"Teléfono: {telefono}");
+            Console.WriteLine($"Dirección: {direccion}");
+            Console.WriteLine("==============================");
+            Console.WriteLine("¡Sugoii! Cliente registrado con éxito en Nova S.A.");
+        }
+
+        /// <summary>
+        /// Encabezado: Modifica el teléfono del cliente directamente en la variable original.
+        /// Parámetros por REFERENCIA: Usa 'ref' para alterar la variable externa.
+        /// </summary>
+        static void ActualizarTelefono(ref string telefonoOriginal, string telefonoNuevo)
+        {
+            // Modificamos el valor directamente en la memoria
+            telefonoOriginal = telefonoNuevo;
+            Console.WriteLine($"\n[SISTEMA] El teléfono ha sido actualizado con éxito a: {telefonoOriginal}");
+        }
+    }
+}
