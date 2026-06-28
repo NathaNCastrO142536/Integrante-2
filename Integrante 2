@@ -1,0 +1,52 @@
+using System;
+
+namespace ModuloInventario
+{
+    class Program
+    {
+        static string codigoProducto;
+        static string nombreProducto;
+        static double precioProducto;
+        static int cantidadStock;
+
+        static void Main(string[] args)
+        {
+            Console.WriteLine("=== REGISTRAR PRODUCTO ===");
+            Console.Write("Ingrese el Código del producto: ");
+            codigoProducto = Console.ReadLine();
+            Console.Write("Ingrese el Nombre del producto: ");
+            string nombreInput = Console.ReadLine();
+            Console.Write("Ingrese el Precio del producto: ");
+            double.TryParse(Console.ReadLine(), out double precioInput);
+            Console.Write("Ingrese la Cantidad inicial: ");
+            int.TryParse(Console.ReadLine(), out cantidadStock);
+            AgregarProducto(nombreInput, precioInput);
+
+            Console.WriteLine("\n=== ACTUALIZAR STOCK ===");
+            ActualizarStock(ref cantidadStock);
+
+            Console.WriteLine("\n=== RESULTADO EN INVENTARIO ===");
+            Console.WriteLine($"Código: {codigoProducto}");
+            Console.WriteLine($"Nombre: {nombreProducto}");
+            Console.WriteLine($"Precio: {precioProducto}");
+            Console.WriteLine($"Cantidad Stock Final: {cantidadStock}");
+            Console.ReadLine();
+        }
+
+        static void AgregarProducto(string nombre, double precio)
+        {
+            nombreProducto = nombre;
+            precioProducto = precio;
+            Console.WriteLine("[Por Valor] Producto registrado en el sistema.");
+        }
+
+        static void ActualizarStock(ref int cantidad)
+        {
+            Console.Write("Ingrese la cantidad de unidades que desea añadir (+) o restar (-): ");
+            int.TryParse(Console.ReadLine(), out int cambio);
+
+            cantidad = cantidad + cambio;
+            Console.WriteLine("[Por Referencia] Stock actualizado en memoria.");
+        }
+    }
+}
